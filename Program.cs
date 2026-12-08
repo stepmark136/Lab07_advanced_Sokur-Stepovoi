@@ -111,68 +111,115 @@
 // }
 
 
-string heroName = "красава";
-int heroHealth = 100;
-int heroMana = 35;
 
-CharacterStats stats = new CharacterStats
+// string heroName = "Артур";
+// int heroHealth = 80;
+// int heroMana = 30;
+// CharacterStats heroStats = new CharacterStats
+// {
+//     Health = heroHealth,
+//     Damage = 15,
+//     Armor = 10
+// };
+
+// PrintCharacterInfo(heroName, 5);
+// PrintCharacterInfo(heroName, 5, detailed: true); // вызов с именованным аргументом
+// PrintStats(in heroStats);
+
+// Heal(ref heroHealth, 20);
+// Console.WriteLine($"Здоровье после лечения: {heroHealth}");
+
+// int totalDamage = CalculateDamage(heroStats.Damage, 5);
+// Console.WriteLine($"Итоговый урон с бонусом: {totalDamage}");
+
+// if (TryUseSkill(heroMana, heroStats.Damage, out int skillDamage))
+// {
+//     Console.WriteLine($"Умение применено! Урон умения: {skillDamage}");
+// }
+// else
+// {
+//     Console.WriteLine("Недостаточно маны для умения.");
+// }
+
+// Console.WriteLine();
+
+// // 1. Используем ref, так как переменная здоровья уже инициализирована до вызова,
+// // и метод должен изменить её исходное значение у вызывающего кода.
+// void Heal(ref int health, int amount)
+// {
+//     health = health + amount;
+// }
+
+// // 2. Используем обычную передачу по значению, так как метод не меняет исходные данные,
+// // а только вычисляет итоговый урон и возвращает его через return.
+// int CalculateDamage(int baseDamage, int bonusDamage)
+// {
+//     return baseDamage + bonusDamage;
+// }
+
+// // 3. Используем out для урона умения, так как метод обязан записать туда результат
+// // на каждом пути выполнения, а переменная до вызова может быть не инициализирована.
+// bool TryUseSkill(int mana, int baseDamage, out int skillDamage)
+// {
+//     if (mana >= 20)
+//     {
+//         skillDamage = baseDamage * 2;
+//         return true;
+//     }
+//     else
+//     {
+//         skillDamage = 0;
+//         return false;
+//     }
+// }
+
+// // 4. Используем in, чтобы передать структуру по ссылке без копирования её полей
+// // и запретить изменение характеристик персонажа внутри метода.
+// void PrintStats(in CharacterStats stats)
+// {
+//     Console.WriteLine($"HP: {stats.Health} | Урон: {stats.Damage} | Броня: {stats.Armor}");
+// }
+
+// // 5. Используем необязательный параметр detailed со значением по умолчанию false,
+// // чтобы при обычном вызове выводилась краткая строка, а при необходимости — подробная.
+// void PrintCharacterInfo(string name, int level, bool detailed = false)
+// {
+//     if (detailed)
+//     {
+//         Console.WriteLine($"Персонаж: {name}, Уровень: {level} (подробный режим)");
+//     }
+//     else
+//     {
+//         Console.WriteLine($"{name} (ур. {level})");
+//     }
+// }
+
+// struct CharacterStats
+// {
+//     public int Health;
+//     public int Damage;
+//     public int Armor;
+// }
+
+int balance = 20000;
+
+if (Withdraw(1200, out balance))
+    Console.WriteLine($"Списание прошло. Остаток: {balance}р.");
+else
+    Console.WriteLine($"Отказ в списании. Остаток без изменений: {balance}р.");
+
+
+bool Withdraw(int amount, out int balanceAfter)
 {
-    Health = heroHealth,
-    Damage = 30
-};
-
-PrintCharacter(heroName, stats, true);
-doDamage(ref heroHealth, 20);
-stats.Health = heroHealth;
-System.Console.WriteLine($"Здоровье после урона: {heroHealth}");
-System.Console.WriteLine($"Итоговый урон: {CalculateDamage(stats.Damage, 10)}");
-
-
-int CalculateDamage(int damage, int bonusDamage)
-{
-    return damage + bonusDamage;
-}
-
-void doDamage(ref int health, int damage)
-{
-    health -= damage;
-    if (health < 0)
+    if (balance > amount)
     {
-        health = 0;
-    }
-}
-
-bool UseSkill(ref int mana, int manaCost, out int effectValue)
-{
-    if (mana >= manaCost)
-    {
-        mana -= manaCost;
-        effectValue = 15;
+        balance -= amount;
+        balanceAfter = balance;
         return true;
     }
     else
     {
-        effectValue = 0;
+        balanceAfter = balance;
         return false;
     }
-}
-
-void PrintCharacter(string name, in CharacterStats stats, bool isDetailed = false)
-{
-    if (isDetailed)
-    {
-        System.Console.WriteLine($"Персонаж: {name} | Здоровье: {stats.Health} | Урон: {stats.Damage}");
-    }
-    else
-    {
-        System.Console.WriteLine($"Персонаж: {name} (HP: {stats.Health})");
-    }
-}
-
-struct CharacterStats
-{
-    public int Health;
-    public int Damage;
-    public int Armor;
-}
-
+} 
